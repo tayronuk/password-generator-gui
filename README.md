@@ -43,8 +43,8 @@ Tayronuk-PassGen/
 
 1.  **Clone the repository**
     ```bash
-    git clone [https://github.com/tayronuk/Tayronuk-PassGen.git](https://github.com/tayronuk/Tayronuk-PassGen.git)
-    cd Tayronuk-PassGen
+    git clone https://github.com/tayronuk/tayronuk-PassGen.git
+    cd tayronuk-PassGen
     ```
 
 2.  **Run the application**
