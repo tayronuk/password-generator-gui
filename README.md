@@ -19,7 +19,7 @@ cd tayronuk-PassGen
 python main.py
 ```
 
-Note: it uses Python's `random` module, which is not made for security. For important accounts, use a password manager.
+Passwords come from Python's `secrets` module, which is made for this kind of use. Nothing is saved, so keep the password somewhere safe.
 
 ## License
 

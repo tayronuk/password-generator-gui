@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-import random
+import secrets
 import string
 
 
@@ -20,7 +20,7 @@ def generate_password():
         chars += "!@#$%^&*()-_=+"
 
     try:
-        password = "".join(random.choice(chars) for _ in range(length))
+        password = "".join(secrets.choice(chars) for _ in range(length))
         entry_password.delete(0, tk.END)
         entry_password.insert(0, password)
         update_strength(length, use_upper, use_numbers, use_symbols)
@@ -32,7 +32,7 @@ def copy_to_clipboard():
     if password:
         root.clipboard_clear()
         root.clipboard_append(password)
-        messagebox.showinfo("Success", "Password copied to clipboard! 📋")
+        messagebox.showinfo("Success", "Password copied to clipboard!")
     else:
         messagebox.showwarning("Warning", "Generate a password first!")
 
@@ -45,11 +45,11 @@ def update_strength(length, upper, nums, syms):
     if syms: score += 1
 
     if score >= 5:
-        lbl_strength.config(text="Strength: 🔥 UNBREAKABLE", fg="green")
+        lbl_strength.config(text="Strength: Very strong", fg="green")
     elif score >= 3:
-        lbl_strength.config(text="Strength: ✅ STRONG", fg="#2ecc71")
+        lbl_strength.config(text="Strength: Strong", fg="#2ecc71")
     else:
-        lbl_strength.config(text="Strength: ⚠️ WEAK", fg="red")
+        lbl_strength.config(text="Strength: Weak", fg="red")
 
 
 root = tk.Tk()
@@ -57,7 +57,7 @@ root.title("Tayronuk PassGen v1.0")
 root.geometry("400x450")
 root.resizable(False, False)
 
-tk.Label(root, text="🔐 Tayronuk PassGen", font=("Helvetica", 18, "bold"), pady=10).pack()
+tk.Label(root, text="Tayronuk PassGen", font=("Helvetica", 18, "bold"), pady=10).pack()
 
 frame_settings = tk.Frame(root)
 frame_settings.pack(pady=10)
@@ -75,7 +75,7 @@ tk.Checkbutton(frame_settings, text="Include Uppercase (A-Z)", variable=upper_va
 tk.Checkbutton(frame_settings, text="Include Numbers (0-9)", variable=numbers_var).grid(row=3, column=0, sticky="w")
 tk.Checkbutton(frame_settings, text="Include Symbols (!@#$)", variable=symbols_var).grid(row=4, column=0, sticky="w")
 
-btn_generate = tk.Button(root, text="⚡ GENERATE PASSWORD", font=("Arial", 10, "bold"), bg="#3498db", fg="white", command=generate_password)
+btn_generate = tk.Button(root, text="Generate password", font=("Arial", 10, "bold"), bg="#3498db", fg="white", command=generate_password)
 btn_generate.pack(pady=15, fill="x", padx=40)
 
 entry_password = tk.Entry(root, font=("Courier", 14), justify="center", bd=2)
@@ -84,7 +84,7 @@ entry_password.pack(pady=5, padx=20, fill="x")
 lbl_strength = tk.Label(root, text="Strength: -", font=("Arial", 9))
 lbl_strength.pack()
 
-btn_copy = tk.Button(root, text="📋 Copy to Clipboard", command=copy_to_clipboard)
+btn_copy = tk.Button(root, text="Copy", command=copy_to_clipboard)
 btn_copy.pack(pady=10)
 
 tk.Label(root, text="Built by Tayronuk", fg="gray", font=("Arial", 8)).pack(side="bottom", pady=10)
