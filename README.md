@@ -1,5 +1,7 @@
 # Password Generator
 
+[Türkçe](README.tr.md)
+
 [![tests](https://github.com/tayronuk/password-generator-gui/actions/workflows/tests.yml/badge.svg)](https://github.com/tayronuk/password-generator-gui/actions/workflows/tests.yml)
 
 A small desktop window that makes random passwords. It works offline and needs nothing except Python.
