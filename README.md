@@ -1,25 +1,30 @@
-# Tayronuk PassGen
+# Password Generator
 
-A small password generator with a window, written in Python and Tkinter. It runs on your computer and doesn't connect to the internet.
+[![tests](https://github.com/tayronuk/password-generator-gui/actions/workflows/tests.yml/badge.svg)](https://github.com/tayronuk/password-generator-gui/actions/workflows/tests.yml)
 
-## What it does
+A small desktop window that makes random passwords. It works offline and needs nothing except Python.
 
-- Length from 8 to 32 characters
-- Uppercase letters, numbers and symbols can be turned on or off
-- Shows a simple strength label based on the length and the options
-- Copies the password with one button
+![The window](docs/window.png)
 
 ## Usage
 
-You only need Python 3. There is nothing to install.
+You need Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/tayronuk/tayronuk-PassGen.git
-cd tayronuk-PassGen
+git clone https://github.com/tayronuk/password-generator-gui.git
+cd password-generator-gui
 python main.py
 ```
 
-Passwords come from Python's `secrets` module, which is made for this kind of use. Nothing is saved, so keep the password somewhere safe.
+On Linux you may have to install Tkinter first: `sudo apt install python3-tk`.
+
+## How it works
+
+- Passwords come from Python's `secrets` module, which is made for this.
+- Every group you tick (A-Z, 0-9, symbols) shows up at least once.
+- The strength is worked out from the length and the number of possible characters, not guessed.
+- After you press Copy, the clipboard is cleared in 30 seconds if the password is still in it. Windows clipboard history (Win+V) keeps its own copy, so turn that off if it matters to you.
+- Nothing is saved. Put the password in a password manager.
 
 ## License
 
